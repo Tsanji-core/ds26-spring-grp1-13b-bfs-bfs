@@ -4,14 +4,23 @@
  */
 void s_push(Stack *p, int x)
 {
-        /* Энд оруулах үйлдлийг хийнэ үү */
+        Elm *e = (Elm *) malloc(sizeof(Elm));
+        e->x = x;
+        e->next = p->top;
+        p->top = e;
+        p->len++;
 }
 /*
   p-ийн зааж буй Stack-аас гарах функц
  */
 void s_pop(Stack *p)
 {
-        /* Энд гаргах үйлдлийг хийнэ үү */
+        if (p->top == NULL)
+                return;
+        Elm *e = p->top;
+        p->top = e->next;
+        free(e);
+        p->len--;
 }
 /*
     p-ийн зааж буй Stack-д байгаа элементүүдийг хэвлэх функц.
@@ -20,5 +29,7 @@ void s_pop(Stack *p)
  */
 void s_print(Stack *p)
 {
-        /* Энд хэвлэх үйлдлийг хийнэ үү */
+        Elm *i;
+        for (i = p->top; i != NULL; i = i->next)
+                printf("%d\n", i->x);
 }
