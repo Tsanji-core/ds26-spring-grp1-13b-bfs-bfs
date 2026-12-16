@@ -4,6 +4,7 @@ int main()
 {
 	int n, m, s, t;
 	scanf("%d%d%d%d", &n, &m, &s, &t);
+
 	int i, x, y;
 	Graph g;
 	gr_init_graph(&g, n);
@@ -15,7 +16,5 @@ int main()
 	int *pi = (int *) malloc(sizeof(int) * (n + 1));
 	gr_bfs(&g, s, pi);
 	gr_print_path(pi, s, t);
-
-	free(pi);
 	return 0;
 }
